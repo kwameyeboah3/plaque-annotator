@@ -2,8 +2,14 @@ name: Build and test Windows release
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -33,10 +39,37 @@ jobs:
           python -m pip install pyinstaller==6.16.0
           python -m PyInstaller --noconfirm --clean --onefile --name Plaque_Annotator --distpath native windows/Plaque_Annotator_v7_Dataset_V3.py
           python qa/desktop_smoke.py --executable native/Plaque_Annotator.exe
+      - name: Add the tested executable to the Windows downloads
+        shell: pwsh
+        run: |
+          Copy-Item native/Plaque_Annotator.exe docs/downloads/Plaque_Annotator.exe
+          Compress-Archive -Path native/Plaque_Annotator.exe -DestinationPath docs/downloads/Plaque_Annotator_v7_Windows.zip -Update
+          python -m zipfile -t docs/downloads/Plaque_Annotator_v7_Windows.zip
+          Get-FileHash -Algorithm SHA256 native/Plaque_Annotator.exe | Format-List Hash
       - uses: actions/upload-artifact@v4
         with:
           name: plaque-annotator-windows
+          if-no-files-found: error
           path: |
             native/Plaque_Annotator.exe
             docs/downloads/*.zip
+      - name: Package the site for GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
 
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the tested site and downloads
+        id: deployment
+        uses: actions/deploy-pages@v4
