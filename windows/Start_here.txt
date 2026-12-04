@@ -10,7 +10,7 @@ Your work
 Browser annotations are saved on this device when browser storage is available. Reopen the same files the same way to restore your labels. A project backup under Export contains annotations, their statuses and file identities. Save a backup before moving the HTML file or clearing browser data. Restore it from Quick guide, then reopen your original images. Keep your original image files.
 
 Original v7 desktop workflow
-For existing v7 desktop projects and the selective expert-review workflow, use START_PLAQUE_ANNOTATOR_V7.bat with Python 3.10 or later installed, including Tk and the Python launcher. The full desktop app opens a local browser window. See README_Plaque_Annotator_v7.txt for folder layout, project settings and review instructions. The browser edition and original desktop edition have separate project files.
+For existing v7 desktop projects and the selective expert-review workflow, open Plaque_Annotator.exe in the Windows download from the public site. It includes Python and opens the app in a local browser window. To run the Python source, open START_PLAQUE_ANNOTATOR_V7.bat with Python 3.10 or later, Tk and the Python launcher installed. See README_Plaque_Annotator_v7.txt for folder layout, project settings and review instructions. The browser edition and original desktop edition have separate project files.
 
 Data and labels
 Cored is type 0 and noncored is type 1 in YOLO. In the detection-only dataset both are plaque (0). Reviewed tiles with no plaques receive an empty YOLO label file. Flagged and unfinished tiles are excluded from dataset exports. Browser project backups include all statuses. Practice exports are always separate from your own images.
