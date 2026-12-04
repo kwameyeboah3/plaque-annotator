@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+.qa-results/
+Plaque_Annotations_v7/
