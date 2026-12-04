@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-edition="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Draw, review, and export bounding boxes for cored and noncored amyloid plaques. Your image tiles stay on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Plaque Annotator · Annotation workspace</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <a href="#workspace" class="brand" aria-label="Plaque Annotator workspace"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>Plaque Annotator</span></a>
+    <nav aria-label="Application links">
+      <button class="top-guide" id="guide-open"><span class="glyph book" aria-hidden="true"></span>Quick guide</button>
+      <a class="top-download" id="download-link" href="downloads/Plaque_Annotator_v7_Windows.zip" download><span class="glyph download" aria-hidden="true"></span><span>Windows download</span></a>
+      <span class="offline-tag" hidden>Offline edition</span>
+    </nav>
+  </div>
+</header>
+<main id="workspace">
+  <section class="intro">
+    <div><h1>Annotation workspace</h1><p>Outline plaques on a tile, review your labels, then export the dataset.</p></div>
+    <div class="actions">
+      <button class="btn secondary" id="export-open"><span class="glyph download" aria-hidden="true"></span>Export</button>
+      <button class="btn primary" id="open-images"><span class="glyph folder" aria-hidden="true"></span>Open images</button>
+    </div>
+  </section>
+  <section class="work-grid" aria-label="Image annotation">
+    <div class="viewer-card">
+      <div class="viewer-heading">
+        <div class="file-heading"><span class="file-icon" aria-hidden="true"></span><div><h2 id="tile-title">Practice tile</h2><div class="tile-meta" id="tile-meta">Opening tile…</div></div></div>
+        <span id="tile-state" class="status-pill">Unreviewed</span>
+      </div>
+      <div class="viewer-tools" role="group" aria-label="Canvas tools">
+        <div class="tool-group"><button class="tool is-active" id="draw" aria-pressed="true" title="Draw a box (D)"><span class="glyph draw" aria-hidden="true"></span>Draw</button><button class="tool" id="select" aria-pressed="false" title="Select or edit a box (V)"><span class="glyph select" aria-hidden="true"></span>Select</button></div>
+        <span class="divider"></span>
+        <div class="tool-group"><button class="tool square" id="undo" aria-label="Undo" title="Undo (Ctrl or Cmd + Z)">↶</button><button class="tool square" id="redo" aria-label="Redo" title="Redo (Ctrl or Cmd + Shift + Z)">↷</button></div>
+        <div class="zoom-tools"><button class="tool square" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button class="tool fit" id="zoom-fit" title="Fit tile to view">Fit</button><button class="tool square" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button></div>
+      </div>
+      <div id="viewport" class="viewport">
+        <div id="image-stage" class="stage"><img id="tile-image" alt="Current image tile for annotation" draggable="false"><canvas id="overlay" tabindex="0" aria-label="Annotation canvas. Draw with the pointer. The Boxes list also offers a keyboard box editor."></canvas></div>
+        <div id="load-message" class="load-message" hidden></div>
+      </div>
+      <div class="viewer-foot"><span id="tile-caption">Synthetic practice image</span><div class="pager"><button id="previous" aria-label="Previous tile" title="Previous tile">‹</button><span id="tile-position">1 of 1</span><button id="next" aria-label="Next tile" title="Next tile">›</button></div></div>
+    </div>
+    <aside class="inspector" aria-label="Annotation controls">
+      <section class="side-block"><h2>Plaque class</h2><p class="hint">Choose a class before drawing.</p>
+        <div class="class-choices" role="group" aria-label="Plaque class">
+          <button class="class-option active" data-class="cored" aria-pressed="true"><span class="swatch cored"></span><strong>Cored</strong><kbd>1</kbd></button>
+          <button class="class-option" data-class="noncored" aria-pressed="false"><span class="swatch noncored"></span><strong>Noncored</strong><kbd>2</kbd></button>
+        </div>
+      </section>
+      <section class="side-block boxes-section"><div class="box-heading"><h2>Boxes <span id="box-count" class="counter">0</span></h2><button class="text-button" id="box-new" title="Enter box coordinates">Add manually</button></div>
+        <div id="box-list"></div><div class="box-edit" id="box-actions" hidden><button class="text-button" id="box-edit">Edit coordinates</button><button class="text-button delete" id="box-delete">Delete box</button></div>
+      </section>
+      <section class="side-block review-section"><h2>Tile review</h2><p class="hint">Only reviewed tiles enter dataset exports.</p>
+        <button id="review" class="btn review-btn"><span aria-hidden="true">✓</span><span id="review-text">Mark reviewed</span></button>
+        <div class="review-links"><button id="negative" class="text-button">No plaques</button><button id="flag" class="text-button">Flag for review</button></div>
+      </section>
+    </aside>
+  </section>
+  <section class="tray" aria-label="Image collection">
+    <div class="tray-top"><div><h2>Image collection</h2><p class="hint" id="collection-summary">Practice collection</p></div>
+      <div class="tray-actions"><button class="text-button" id="open-folder">Open folder</button><button class="text-button" id="show-practice" hidden>Practice tile</button><button class="text-button" id="show-own" hidden>My images</button></div></div>
+    <div class="collection-controls"><label class="tile-select-label">Current tile<select id="file-select"></select></label><label>Dataset split<select id="split-select"><option value="unassigned">Unassigned</option><option value="train">Training</option><option value="val">Validation</option><option value="test">Test</option><option value="test_cerad">CERAD test</option></select></label></div>
+    <div class="local-line"><span class="local-icon" aria-hidden="true"></span><span id="save-status" role="status">Images stay on this device.</span></div>
+  </section>
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+</main>
+<input id="image-input" type="file" accept=".png,.jpg,.jpeg,.webp" multiple hidden>
+<input id="folder-input" type="file" webkitdirectory multiple hidden>
+<input id="backup-input" type="file" accept=".json,application/json" hidden>
+<dialog id="guide"><div class="modal-head"><h2>Quick guide</h2><button class="close" data-close="guide" aria-label="Close guide">×</button></div><div class="modal-body">
+  <h3>Start with a tile</h3><p>Try the synthetic practice tile or open your own PNG, JPEG or WebP tiles. Open folder preserves recognized training, validation and test folders. The practice collection stays separate from your own images.</p>
+  <h3>Draw and review</h3><p>Choose Cored or Noncored and drag a box around each plaque. Use Select to move a box or resize its corners. You can also enter exact pixel coordinates with Add manually. Mark reviewed when the tile is complete, or choose No plaques to confirm a negative tile.</p>
+  <h3>Save and resume</h3><p>Annotations are saved in this browser on this device when local storage is available. Reopen the same images the same way to resume. Download a project backup before clearing browser data, moving files or changing devices. Research images stay on your device.</p>
+  <button class="btn secondary" id="restore">Restore project backup</button>
+  <h3>Keyboard shortcuts</h3><p><kbd>1</kbd> Cored · <kbd>2</kbd> Noncored · <kbd>D</kbd> Draw · <kbd>V</kbd> Select · <kbd>Delete</kbd> Delete selected box · <kbd>Esc</kbd> Cancel drawing or editing.</p>
+  <p class="fine">The Windows package also includes the original v7 Python app for the expert-review queue and existing v7 annotation projects.</p><a id="source-link" class="text-button" href="downloads/Plaque_Annotator_v7_Source.zip" download>Download source code</a>
+</div></dialog>
+<dialog id="export-dialog"><div class="modal-head"><h2>Export annotations</h2><button class="close" data-close="export-dialog" aria-label="Close export">×</button></div><form id="export-form" class="modal-body">
+  <p class="modal-lead" id="export-summary"></p>
+  <label class="field">Format<select id="export-format"><option value="yolo">YOLO dataset (.zip)</option><option value="coco">COCO dataset (.zip)</option><option value="csv">Bounding boxes (.csv)</option><option value="project">Project backup (.json)</option></select></label>
+  <p id="format-hint" class="hint"></p><p class="hint" id="split-hint" hidden></p><p class="dialog-alert" id="export-error" role="status"></p>
+  <div class="modal-actions"><button class="btn secondary" type="button" data-close="export-dialog">Cancel</button><button id="export-submit" class="btn primary" type="submit">Download</button></div>
+</form></dialog>
+<dialog id="coords"><div class="modal-head"><h2 id="coords-title">Add box</h2><button class="close" data-close="coords" aria-label="Close box editor">×</button></div><form id="coords-form" class="modal-body"><p class="hint" id="dims-hint"></p><label class="field">Class<select id="coords-label"><option value="cored">Cored</option><option value="noncored">Noncored</option></select></label><div class="coords-grid"><label>Left (x)<input id="coord-x" type="number" min="0" step="1" required></label><label>Top (y)<input id="coord-y" type="number" min="0" step="1" required></label><label>Width<input id="coord-w" type="number" min="2" step="1" required></label><label>Height<input id="coord-h" type="number" min="2" step="1" required></label></div><p class="dialog-alert" id="coords-error" role="status"></p><div class="modal-actions"><button class="btn secondary" type="button" data-close="coords">Cancel</button><button class="btn primary" type="submit">Save box</button></div></form></dialog>
+<script src="practice.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
