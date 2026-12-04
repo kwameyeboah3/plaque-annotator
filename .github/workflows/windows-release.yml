@@ -1,0 +1,42 @@
+name: Build and test Windows release
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and test the portable editions
+        run: |
+          python scripts/build.py
+          python qa/desktop_smoke.py
+          node qa/web_exports.cjs
+          python qa/verify_exports.py
+      - name: Build the native desktop executable
+        run: |
+          python -c "import tkinter; print(tkinter.TkVersion)"
+          python -m pip install pyinstaller==6.16.0
+          python -m PyInstaller --noconfirm --clean --onefile --name Plaque_Annotator --distpath native windows/Plaque_Annotator_v7_Dataset_V3.py
+          python qa/desktop_smoke.py --executable native/Plaque_Annotator.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plaque-annotator-windows
+          path: |
+            native/Plaque_Annotator.exe
+            docs/downloads/*.zip
+
