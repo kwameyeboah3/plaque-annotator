@@ -1,2 +1,16 @@
-Plaque Annotator v7 for Windows
-Extract the distribution before starting an edition.
+PLAQUE ANNOTATOR v7
+Windows download
+
+Extract the ZIP to a folder you can write to before opening either edition.
+
+Offline annotation (no installation)
+Double-click Plaque_Annotator_Offline.html and use a current Microsoft Edge, Chrome or Firefox browser. You can draw and edit boxes, mark tiles reviewed, confirm negative tiles, and export YOLO, COCO or CSV. A synthetic practice tile is included. Choose Open images or Open folder for your own work. The offline page processes images on your computer.
+
+Your work
+Browser annotations are saved on this device when browser storage is available. Reopen the same files the same way to restore your labels. A project backup under Export contains annotations, their statuses and file identities. Save a backup before moving the HTML file or clearing browser data. Restore it from Quick guide, then reopen your original images. Keep your original image files.
+
+Original v7 desktop workflow
+For existing v7 desktop projects and the selective expert-review workflow, use START_PLAQUE_ANNOTATOR_V7.bat with Python 3.10 or later installed, including Tk and the Python launcher. The full desktop app opens a local browser window. See README_Plaque_Annotator_v7.txt for folder layout, project settings and review instructions. The browser edition and original desktop edition have separate project files.
+
+Data and labels
+Cored is type 0 and noncored is type 1 in YOLO. In the detection-only dataset both are plaque (0). Reviewed tiles with no plaques receive an empty YOLO label file. Flagged and unfinished tiles are excluded from dataset exports. Browser project backups include all statuses. Practice exports are always separate from your own images.
