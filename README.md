@@ -25,6 +25,6 @@ The generated docs folder is ready for GitHub Pages. It contains the browser app
 
 ## Windows executable
 
-The manual GitHub Actions workflow builds Plaque_Annotator.exe on a Windows runner with Python and Tk, then exercises the packaged application before attaching it as a workflow artifact. A version tag beginning with v also creates or updates the matching GitHub Release and attaches the Windows executable, portable ZIP and source ZIP. Publishing requires write access to the destination repository.
+The Windows workflow runs on a Windows runner, builds Plaque_Annotator.exe with Python and Tk, and tests saving, reopening and exporting. Run it manually or create a version tag beginning with v. The workflow provides an artifact with the executable and ZIPs for release.
 
 A researcher can also run the original source on Windows by opening START_PLAQUE_ANNOTATOR_V7.bat from the extracted package.
