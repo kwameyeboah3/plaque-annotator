@@ -1,0 +1,2 @@
+Plaque Annotator v7 for Windows
+Extract the distribution before starting an edition.
